@@ -259,17 +259,100 @@ transition:all .3s cubic-bezier(.4,0,.2,1);transform:translateY(12px);
 #btt:hover{background:var(--accent-lo);border-color:var(--accent);transform:translateY(-3px); box-shadow: 0 5px 15px var(--accent-glow);}
 #btt svg{width:14px;height:14px;fill:var(--accent)}
 
-/* THEME TOGGLE */
-#thm{
-width:32px;height:32px;border-radius:var(--r);
-background:var(--sfc2);border:1px solid var(--line2);
-display:flex;align-items:center;justify-content:center;
-cursor:pointer;transition:all .3s;
+/* CLICKABLE HANGING LAMP */
+#thm {
+  position: relative;
+  width: 60px;
+  height: 86px;
+  padding: 0;
+  margin: 0 3px 0 0;
+  border: 0;
+  background: transparent;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  overflow: visible;
+  cursor: pointer;
+  z-index: 120;
 }
-#thm:hover{border-color:var(--accent-ring);background:var(--accent-lo)}
-.ico-sun,.ico-moon{width:14px;height:14px;fill:var(--accent);transition:all .3s}
-[data-theme="dark"] .ico-moon{display:none}
-[data-theme="light"] .ico-sun{display:none}
+
+.lamp-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: top center;
+  user-select: none;
+  pointer-events: none;
+  transition: filter .35s ease;
+}
+
+/* Warm light beneath the shade */
+#thm::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 67%;
+  width: 34px;
+  height: 24px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(255, 177, 65, .65), rgba(255, 153, 45, .2) 45%, transparent 75%);
+  filter: blur(7px);
+  pointer-events: none;
+  opacity: 1;
+  transition: opacity .35s ease;
+}
+
+/* Lamp switched OFF in light mode */
+#thm.is-off::after { opacity: 0; }
+#thm.is-off .lamp-image { filter: brightness(.58) saturate(.65); }
+#thm:hover { transform: translateY(-1px); }
+
+/* Small handwritten hint beside the lamp */
+.lamp-hint {
+  display: inline-block;
+  margin: 0 12px 0 -2px;
+  color: var(--t2);
+  font-family: "Segoe Print", "Comic Sans MS", cursive;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1;
+  transform: rotate(-9deg) translateY(7px);
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: .9;
+}
+
+/* Keep the lamp and hint balanced on smaller screens */
+@media (max-width: 768px) {
+  #thm {
+    width: 43px;
+    height: 62px;
+    margin-right: 1px;
+  }
+  #thm::after {
+    width: 29px;
+    height: 20px;
+  }
+  .lamp-hint {
+    margin: 0 7px 0 -1px;
+    font-size: 11px;
+    transform: rotate(-9deg) translateY(5px);
+  }
+}
+
+@media (max-width: 380px) {
+  #thm {
+    width: 37px;
+    height: 54px;
+  }
+  .lamp-hint {
+    font-size: 10px;
+    margin-right: 5px;
+  }
+}
 
 /* LAYOUT */
 .section{position:relative;padding:6rem 2rem;overflow:hidden}
@@ -787,7 +870,13 @@ mask-image:linear-gradient(to bottom, rgba(0,0,0,1) 0%, rgba(0,0,0,0.05) 100%);
 
 <header id="nav">
   <div class="nav-inner">
-    <a href="#about" class="nav-logo">nush.sys ｡𖦹°‧</a>
+    <div style="display:flex;align-items:center;flex-shrink:0">
+      <button id="thm" aria-label="Toggle theme" title="Click the lamp to switch themes">
+        <img src="lamp.png" class="lamp-image" alt="Hanging lamp" draggable="false">
+      </button>
+      <span class="lamp-hint" aria-hidden="true">click!</span>
+      <a href="#about" class="nav-logo">nush.sys ｡𖦹°‧</a>
+    </div>
     <div style="display:flex;align-items:center;gap:12px">
       <nav id="dnav" style="display:none;align-items:center;gap:1.5rem">
         <a href="#about"        class="nav-a" data-s="about">About</a>
@@ -801,10 +890,6 @@ mask-image:linear-gradient(to bottom, rgba(0,0,0,1) 0%, rgba(0,0,0,0.05) 100%);
         <a href="ANUSHKA's Resume.pdf" class="nav-cta" target="_blank">Resume ↗</a>
         <a href="#contact"      class="nav-a" data-s="contact">Contact</a>
       </nav>
-      <button id="thm" aria-label="Toggle theme">
-        <svg class="ico-sun" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18a6 6 0 1 1 0-12 6 6 0 0 1 0 12zm0-2a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM11 1h2v3h-2V1zm0 19h2v3h-2v-3zM3.515 4.929l1.414-1.414L7.05 5.636 5.636 7.05 3.515 4.93zM16.95 18.364l1.414-1.414 2.121 2.121-1.414 1.414-2.121-2.121zm2.121-14.85l1.414 1.415-2.121 2.121-1.414-1.414 2.121-2.121zM5.636 16.95l1.414 1.414-2.121 2.121-1.414-1.414 2.121-2.121zM23 11v2h-3v-2h3zM4 11v2H1v-2h3z"/></svg>
-        <svg class="ico-moon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 7a7 7 0 0 0 12 4.9v.1c0 5.523-4.477 10-10 10S2 17.523 2 12 6.477 2 12 2h.1A6.979 6.979 0 0 0 10 7zm-6 5a8 8 0 0 0 15.062 3.762A9 9 0 0 1 8.238 4.938 7.999 7.999 0 0 0 4 12z"/></svg>
-      </button>
       <button id="hbg" aria-label="Menu">
         <span class="hbar" style="width:20px"></span>
         <span class="hbar" style="width:20px"></span>
@@ -1557,15 +1642,31 @@ mask-image:linear-gradient(to bottom, rgba(0,0,0,1) 0%, rgba(0,0,0,0.05) 100%);
   if(metaTheme) metaTheme.setAttribute('content', saved === 'dark' ? '#000000' : '#FFFFFF');
 })();
 
-document.getElementById('thm').addEventListener('click', () => {
-  const curr = document.body.getAttribute('data-theme');
-  const next = curr === 'dark' ? 'light' : 'dark';
-  document.body.setAttribute('data-theme', next);
-  document.documentElement.setAttribute('data-theme', next);
-  localStorage.setItem('theme', next);
+const themeSwitch = document.getElementById('thm');
+
+function updateLampState() {
+  const currentTheme = document.body.getAttribute('data-theme');
+  themeSwitch.classList.toggle('is-off', currentTheme === 'light');
+}
+
+themeSwitch.addEventListener('click', () => {
+  const currentTheme = document.body.getAttribute('data-theme');
+  const nextTheme = currentTheme === 'dark' ? 'light' : 'dark';
+
+  document.body.setAttribute('data-theme', nextTheme);
+  document.documentElement.setAttribute('data-theme', nextTheme);
+  localStorage.setItem('theme', nextTheme);
+
   const metaTheme = document.getElementById('theme-color-meta');
-  if(metaTheme) metaTheme.setAttribute('content', next === 'dark' ? '#000000' : '#FFFFFF');
+  if (metaTheme) {
+    metaTheme.setAttribute('content', nextTheme === 'dark' ? '#000000' : '#FFFFFF');
+  }
+
+  updateLampState();
 });
+
+// Match the lamp bulb to the saved theme on page load.
+updateLampState();
 
 /* Scroll Progress */
 window.addEventListener('scroll', () => {
