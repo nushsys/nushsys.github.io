@@ -82,23 +82,6 @@ html{scroll-behavior:smooth;overflow-x:hidden}
 --icon-filter-inv: brightness(0) invert(1);
 }
 
-@media(min-width:1024px){
-  .hero-text p.d4,
-  .hero-text p.d5{
-    font-size:1.05rem !important;
-    line-height:1.8 !important;
-    max-width:none !important;
-  }
-}
-
-@media(min-width:1024px){
-  .hero-text p.d4,
-  .hero-text p.d5{
-    font-size:1.0rem !important;
-    line-height:1.65 !important;
-  }
-}
-
 @media(max-width:767px){
   .hero-text p.d4,
   .hero-text p.d5{
@@ -778,6 +761,13 @@ background-size:60px 60px;
 animation: panGrid 4s linear infinite;
 -webkit-mask-image:linear-gradient(to bottom, rgba(0,0,0,1) 0%, rgba(0,0,0,0.05) 100%);
 mask-image:linear-gradient(to bottom, rgba(0,0,0,1) 0%, rgba(0,0,0,0.05) 100%);
+}
+
+@media (min-width: 1024px) {
+  .hero-text p.d4,
+  .hero-text p.d5 {
+    font-size: 1.05rem !important;
+  }
 }
 </style>
 </head>
