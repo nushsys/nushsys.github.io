@@ -117,6 +117,16 @@ background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='htt
 .stagger-2 { animation: archiveFadeUp 0.8s cubic-bezier(0.165, 0.84, 0.44, 1) forwards 0.2s; opacity: 0; }
 .stagger-3 { animation: archiveFadeUp 0.8s cubic-bezier(0.165, 0.84, 0.44, 1) forwards 0.35s; opacity: 0; }
 </style>
+<style>
+/* Same text sizes as the About section on the main page */
+:root{--body-fs:.85rem}
+@media(max-width:767px){:root{--body-fs:.8rem}}
+@media(min-width:1024px){:root{--body-fs:1.1rem}}
+.sec-sub,.bul,.bul::before,.up p{font-size:var(--body-fs)!important}
+/* Keep card titles larger than their descriptions */
+.card-header h3{font-size:calc(var(--body-fs) + .1rem)!important}
+.card-accent .card-header h3{font-size:calc(var(--body-fs) + .2rem)!important}
+</style>
 </head>
 <body>
 
