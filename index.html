@@ -796,9 +796,14 @@ h3[style*="font-size:.9"],h4[style*="font-size:.9"]{font-size:calc(var(--body-fs
 /* Original picture with no tint; outlined text for readability */
 #mob-menu{background-image:url("./pixel.jpeg")!important;backdrop-filter:none!important;filter:none!important}
 #mob-menu::before,#mob-menu a{font-weight:700!important;opacity:1!important}
-[data-theme="dark"] #mob-menu::before,[data-theme="dark"] #mob-menu a{color:#fff!important;text-shadow:-1px -1px 0 #000,0px -1px 0 #000,1px -1px 0 #000,-1px 0px 0 #000,1px 0px 0 #000,-1px 1px 0 #000,0px 1px 0 #000,1px 1px 0 #000,0 0 6px #000,0 0 10px #000!important}
-[data-theme="light"] #mob-menu::before,[data-theme="light"] #mob-menu a{color:#000!important;text-shadow:-1px -1px 0 #fff,0px -1px 0 #fff,1px -1px 0 #fff,-1px 0px 0 #fff,1px 0px 0 #fff,-1px 1px 0 #fff,0px 1px 0 #fff,1px 1px 0 #fff,0 0 6px #fff,0 0 10px #fff!important}
+[data-theme="dark"] #mob-menu::before,[data-theme="dark"] #mob-menu a{color:#fff!important;text-shadow:-1px -1px 0 #000,0px -1px 0 #000,1px -1px 0 #000,-1px 0px 0 #000,1px 0px 0 #000,-1px 1px 0 #000,0px 1px 0 #000,1px 1px 0 #000!important}
+[data-theme="light"] #mob-menu::before,[data-theme="light"] #mob-menu a{color:#000!important;text-shadow:-1px -1px 0 #fff,0px -1px 0 #fff,1px -1px 0 #fff,-1px 0px 0 #fff,1px 0px 0 #fff,-1px 1px 0 #fff,0px 1px 0 #fff,1px 1px 0 #fff!important}
 #mob-menu a:hover,#mob-menu a.mob-active{background:transparent!important;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
+</style>
+<style>
+/* No glow or shadow on menu text; current section stays underlined */
+#mob-menu::before,#mob-menu a{box-shadow:none!important;filter:none!important}
+#mob-menu a:hover,#mob-menu a.mob-active{text-decoration:underline!important;text-decoration-thickness:2px!important;text-underline-offset:6px!important}
 </style>
 </head>
 <body>
