@@ -708,6 +708,16 @@ mask-image:linear-gradient(to bottom, rgba(0,0,0,1) 0%, rgba(0,0,0,0.05) 100%);
 }
 
 
+/* Theme-aware drawer text on both desktop and mobile. */
+[data-theme="dark"] #mob-menu::before { color: #ffffff; text-shadow: 0 1px 8px rgba(0,0,0,.9); }
+[data-theme="dark"] #mob-menu a { color: #f5f5f5; text-shadow: 0 1px 7px rgba(0,0,0,.9); }
+[data-theme="dark"] #mob-menu a:hover,
+[data-theme="dark"] #mob-menu a.mob-active { color: #ffffff; }
+[data-theme="light"] #mob-menu::before { color: #171717; text-shadow: 0 1px 8px rgba(255,255,255,.85); }
+[data-theme="light"] #mob-menu a { color: #242424; text-shadow: 0 1px 7px rgba(255,255,255,.85); }
+[data-theme="light"] #mob-menu a:hover,
+[data-theme="light"] #mob-menu a.mob-active { color: #000000; }
+
 /* Desktop: keep the navigation drawer permanently open on the right.
    The portfolio content and its existing layout remain unchanged. */
 @media (min-width: 1024px) {
