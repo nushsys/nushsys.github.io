@@ -792,6 +792,14 @@ mask-image:linear-gradient(to bottom, rgba(0,0,0,1) 0%, rgba(0,0,0,0.05) 100%);
 /* Keep card titles larger than their descriptions */
 h3[style*="font-size:.9"],h4[style*="font-size:.9"]{font-size:calc(var(--body-fs) + .1rem)!important}
 </style>
+<style>
+/* Original picture with no tint; outlined text for readability */
+#mob-menu{background-image:url("./pixel.jpeg")!important;backdrop-filter:none!important;filter:none!important}
+#mob-menu::before,#mob-menu a{font-weight:700!important;opacity:1!important}
+[data-theme="dark"] #mob-menu::before,[data-theme="dark"] #mob-menu a{color:#fff!important;text-shadow:-1px -1px 0 #000,0px -1px 0 #000,1px -1px 0 #000,-1px 0px 0 #000,1px 0px 0 #000,-1px 1px 0 #000,0px 1px 0 #000,1px 1px 0 #000,0 0 6px #000,0 0 10px #000!important}
+[data-theme="light"] #mob-menu::before,[data-theme="light"] #mob-menu a{color:#000!important;text-shadow:-1px -1px 0 #fff,0px -1px 0 #fff,1px -1px 0 #fff,-1px 0px 0 #fff,1px 0px 0 #fff,-1px 1px 0 #fff,0px 1px 0 #fff,1px 1px 0 #fff,0 0 6px #fff,0 0 10px #fff!important}
+#mob-menu a:hover,#mob-menu a.mob-active{background:transparent!important;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
+</style>
 </head>
 <body>
 
