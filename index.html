@@ -780,6 +780,17 @@ mask-image:linear-gradient(to bottom, rgba(0,0,0,1) 0%, rgba(0,0,0,0.05) 100%);
         width: 100%;
     }
 }
+
+
+</style>
+<style>
+/* Body text uses the same sizes as the About section */
+:root{--body-fs:.85rem}
+@media(max-width:767px){:root{--body-fs:.8rem}}
+@media(min-width:1024px){:root{--body-fs:1.1rem}}
+.body-txt,.bul,.bul::before,.sec-sub,.cert-row{font-size:var(--body-fs)!important}
+/* Keep card titles larger than their descriptions */
+h3[style*="font-size:.9"],h4[style*="font-size:.9"]{font-size:calc(var(--body-fs) + .1rem)!important}
 </style>
 </head>
 <body>
@@ -1139,7 +1150,7 @@ mask-image:linear-gradient(to bottom, rgba(0,0,0,1) 0%, rgba(0,0,0,0.05) 100%);
     </div>
 
     <div class="lft" style="margin-top:1.5rem;text-align:center">
-      <p style="font-family:var(--serif);font-size:.85rem;font-weight:300;font-style:italic;color:var(--t3);margin-bottom:1.25rem">These are just some highlights. Explore all repositories, experiments, and works-in-progress.</p>
+      <p class="body-txt" style="font-family:var(--serif);font-size:.85rem;font-weight:300;font-style:italic;color:var(--t3);margin-bottom:1.25rem">These are just some highlights. Explore all repositories, experiments, and works-in-progress.</p>
       <a href="https://github.com/nushsys" target="_blank" rel="noopener noreferrer" class="btn-g">
         <svg xmlns="http://www.w3.org/2000/svg" style="width:14px;height:14px;fill:currentColor" viewBox="0 0 24 24"><path d="M12 2C6.475 2 2 6.475 2 12a9.994 9.994 0 0 0 6.838 9.488c.5.087.687-.213.687-.476 0-.237-.013-1.024-.013-1.862-2.512.463-3.162-.612-3.362-1.175-.113-.288-.6-1.175-1.025-1.413-.35-.187-.85-.65-.013-.662.788-.013 1.35.725 1.538 1.025.9 1.512 2.338 1.087 2.912.825.088-.65.35-1.087.638-1.337-2.225-.25-4.55-1.113-4.55-4.938 0-1.088.387-1.987 1.025-2.688-.1-.25-.45-1.275.1-2.65 0 0 .837-.262 2.75 1.026a9.28 9.28 0 0 1 2.5-.338c.85 0 1.7.112 2.5.337 1.912-1.3 2.75-1.024 2.75-1.024.55 1.375.2 2.4.1 2.65.637.7 1.025 1.587 1.025 2.687 0 3.838-2.337 4.688-4.562 4.938.362.312.675.912.675 1.85 0 1.337-.013 2.412-.013 2.75 0 .262.188.574.688.474A10.016 10.016 0 0 0 22 12c0-5.525-4.475-10-10-10z"/></svg>
         VIEW ALL ON GITHUB
@@ -1239,7 +1250,7 @@ mask-image:linear-gradient(to bottom, rgba(0,0,0,1) 0%, rgba(0,0,0,0.05) 100%);
             <h3 style="font-family:var(--serif);font-size:.9rem;font-weight:700;color:var(--t0);line-height:1.45">Architectural Paradigms for Sovereign AI: Mitigating API Fragility through Quantized Low-Rank Adaptation and 1.58-bit Ternary Models [Officially lived on SSRN]</h3>
             <div class="card-header-links"><a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6742421" target="_blank" rel="noopener noreferrer" class="ib ib-sm" aria-label="View Document"><img src="https://api.iconify.design/ri/external-link-line.svg" loading="lazy" style="width:12px;height:12px" alt=""></a></div>
           </div>
-          <p style="font-family:var(--serif);font-size:.78rem;font-weight:300;color:var(--t2);line-height:1.65;margin-bottom:1rem">A rigorous methodology for deploying Sovereign AI through Small Language Models (SLMs) to mitigate API fragility. Investigates the synergy between 4-bit NF4 quantization, native 1.58-bit ternary architectures, and LoRA for specialized domains. <em style="color:var(--t3);font-size:.7rem">Officially lived on SSRN.</em></p>
+          <p class="body-txt" style="font-family:var(--serif);font-size:.78rem;font-weight:300;color:var(--t2);line-height:1.65;margin-bottom:1rem">A rigorous methodology for deploying Sovereign AI through Small Language Models (SLMs) to mitigate API fragility. Investigates the synergy between 4-bit NF4 quantization, native 1.58-bit ternary architectures, and LoRA for specialized domains. <em style="color:var(--t3);font-size:.7rem">Officially lived on SSRN.</em></p>
           <div class="chips-wrap"><span class="mchip">93% reduction in inference OpEx</span><span class="mchip">450M token TCO break-even</span></div>
         </div>
       </div>
@@ -1257,7 +1268,7 @@ mask-image:linear-gradient(to bottom, rgba(0,0,0,1) 0%, rgba(0,0,0,0.05) 100%);
             <h3 style="font-family:var(--serif);font-size:.9rem;font-weight:700;color:var(--t0);line-height:1.45">Isolating Synthetic Fingerprints: A Frequency-Domain Approach to Robust Deepfake Detection using 2D FFT and Lightweight CNNs</h3>
             <div class="card-header-links"><a href="Deepfake_FFT_Submission.pdf" target="_blank" rel="noopener noreferrer" class="ib ib-sm" aria-label="View Document"><img src="https://api.iconify.design/ri/external-link-line.svg" loading="lazy" style="width:12px;height:12px" alt=""></a></div>
           </div>
-          <p style="font-family:var(--serif);font-size:.78rem;font-weight:300;color:var(--t2);line-height:1.65;margin-bottom:1rem">A novel, lightweight deepfake detection engine isolating synthetic fingerprints in the frequency domain. Employs micro-blur preprocessing to suppress superficial high-frequency noise, followed by 2D FFT to extract spectral magnitude maps.</p>
+          <p class="body-txt" style="font-family:var(--serif);font-size:.78rem;font-weight:300;color:var(--t2);line-height:1.65;margin-bottom:1rem">A novel, lightweight deepfake detection engine isolating synthetic fingerprints in the frequency domain. Employs micro-blur preprocessing to suppress superficial high-frequency noise, followed by 2D FFT to extract spectral magnitude maps.</p>
           <div class="chips-wrap"><span class="mchip">99.12% on FaceForensics++</span><span class="mchip">45 FPS real-time inference</span></div>
         </div>
       </div>
@@ -1280,7 +1291,7 @@ mask-image:linear-gradient(to bottom, rgba(0,0,0,1) 0%, rgba(0,0,0,0.05) 100%);
           <div class="ach-icon-container"><img src="https://api.iconify.design/simple-icons/amazon.svg?color=%23FF9900" loading="lazy" style="width:16px;height:16px;display:block" alt="Amazon"></div>
           <h4 style="font-family:var(--serif);font-size:.9rem;font-weight:700;color:var(--t0)">Amazon ML Summer School 2026</h4>
         </div>
-        <p style="font-family:var(--serif);font-size:.78rem;font-weight:300;color:var(--t2);line-height:1.6">Selected for the highly competitive Amazon Machine Learning Summer School, gaining in-depth exposure to industry-applied ML concepts, deep learning, and scalable AI solutions directly from Amazon scientists.</p>
+        <p class="body-txt" style="font-family:var(--serif);font-size:.78rem;font-weight:300;color:var(--t2);line-height:1.6">Selected for the highly competitive Amazon Machine Learning Summer School, gaining in-depth exposure to industry-applied ML concepts, deep learning, and scalable AI solutions directly from Amazon scientists.</p>
       </div>
 
       <div class="ach">
@@ -1288,7 +1299,7 @@ mask-image:linear-gradient(to bottom, rgba(0,0,0,1) 0%, rgba(0,0,0,0.05) 100%);
           <div class="ach-icon-container"><img src="https://api.iconify.design/ri/trophy-fill.svg" loading="lazy" style="width:16px;height:16px;display:block" alt=""></div>
           <h4 style="font-family:var(--serif);font-size:.9rem;font-weight:700;color:var(--t0)">Stanford's Code in Place 2026</h4>
         </div>
-        <p style="font-family:var(--serif);font-size:.78rem;font-weight:300;color:var(--t2);line-height:1.6">Selected from 66,000+ applicants worldwide for Stanford University's Code in Place. Completed a hands-on introduction to computer science and Python programming based on the CS106A curriculum, with coding assignments, problem-solving exercises, and collaborative learning.</p>
+        <p class="body-txt" style="font-family:var(--serif);font-size:.78rem;font-weight:300;color:var(--t2);line-height:1.6">Selected from 66,000+ applicants worldwide for Stanford University's Code in Place. Completed a hands-on introduction to computer science and Python programming based on the CS106A curriculum, with coding assignments, problem-solving exercises, and collaborative learning.</p>
       </div>
 
       <div class="ach">
@@ -1296,7 +1307,7 @@ mask-image:linear-gradient(to bottom, rgba(0,0,0,1) 0%, rgba(0,0,0,0.05) 100%);
           <div class="ach-icon-container"><img src="https://api.iconify.design/ri/briefcase-4-fill.svg" loading="lazy" style="width:16px;height:16px;display:block" alt=""></div>
           <h4 style="font-family:var(--serif);font-size:.9rem;font-weight:700;color:var(--t0)">IndiaFirst Life (Bank of Baroda)</h4>
         </div>
-        <p style="font-family:var(--serif);font-size:.78rem;font-weight:300;color:var(--t2);line-height:1.6">Unexpectedly shortlisted via Foundit and successfully cleared an interview for a Business Administration/Management role as a 6th-semester undergrad. Secured a 2-month training program with a stipend, leading to a full-time offer but respectfully declined to focus on 6th-semester studies.</p>
+        <p class="body-txt" style="font-family:var(--serif);font-size:.78rem;font-weight:300;color:var(--t2);line-height:1.6">Unexpectedly shortlisted via Foundit and successfully cleared an interview for a Business Administration/Management role as a 6th-semester undergrad. Secured a 2-month training program with a stipend, leading to a full-time offer but respectfully declined to focus on 6th-semester studies.</p>
       </div>
 
       <div class="ach">
@@ -1304,7 +1315,7 @@ mask-image:linear-gradient(to bottom, rgba(0,0,0,1) 0%, rgba(0,0,0,0.05) 100%);
           <div class="ach-icon-container"><img src="https://api.iconify.design/ri/award-fill.svg" loading="lazy" style="width:16px;height:16px;display:block" alt=""></div>
           <h4 style="font-family:var(--serif);font-size:.9rem;font-weight:700;color:var(--t0)">SIH '25 Semi-Finalist</h4>
         </div>
-        <p style="font-family:var(--serif);font-size:.78rem;font-weight:300;color:var(--t2);line-height:1.6">'Digi-Pramaan' - Top finalist out of <strong style="color:var(--t1);font-weight:700">250+ teams</strong> in the college internal round of Smart India Hackathon 2025.</p>
+        <p class="body-txt" style="font-family:var(--serif);font-size:.78rem;font-weight:300;color:var(--t2);line-height:1.6">'Digi-Pramaan' - Top finalist out of <strong style="color:var(--t1);font-weight:700">250+ teams</strong> in the college internal round of Smart India Hackathon 2025.</p>
       </div>
 
       <div class="ach">
@@ -1312,7 +1323,7 @@ mask-image:linear-gradient(to bottom, rgba(0,0,0,1) 0%, rgba(0,0,0,0.05) 100%);
           <div class="ach-icon-container"><img src="https://api.iconify.design/ri/code-box-fill.svg" loading="lazy" style="width:16px;height:16px;display:block" alt=""></div>
           <h4 style="font-family:var(--serif);font-size:.9rem;font-weight:700;color:var(--t0)">HackerRank</h4>
         </div>
-        <p style="font-family:var(--serif);font-size:.78rem;font-weight:300;color:var(--t2);line-height:1.6">Gold Level (5 Star) in Python, Silver Level (3 Star) in Java.</p>
+        <p class="body-txt" style="font-family:var(--serif);font-size:.78rem;font-weight:300;color:var(--t2);line-height:1.6">Gold Level (5 Star) in Python, Silver Level (3 Star) in Java.</p>
       </div>
 
       <div class="ach">
@@ -1320,7 +1331,7 @@ mask-image:linear-gradient(to bottom, rgba(0,0,0,1) 0%, rgba(0,0,0,0.05) 100%);
           <div class="ach-icon-container"><img src="https://api.iconify.design/ri/team-fill.svg" loading="lazy" style="width:16px;height:16px;display:block" alt=""></div>
           <h4 style="font-family:var(--serif);font-size:.9rem;font-weight:700;color:var(--t0)">Extracurricular Leadership</h4>
         </div>
-        <p style="font-family:var(--serif);font-size:.78rem;font-weight:300;color:var(--t2);line-height:1.6">Active member of 'Samaritans' social club since first year of my undergrad degree - community initiatives, collaborative events and also in debates and quiz competitions.</p>
+        <p class="body-txt" style="font-family:var(--serif);font-size:.78rem;font-weight:300;color:var(--t2);line-height:1.6">Active member of 'Samaritans' social club since first year of my undergrad degree - community initiatives, collaborative events and also in debates and quiz competitions.</p>
       </div>
     </div>
 
@@ -1361,7 +1372,7 @@ mask-image:linear-gradient(to bottom, rgba(0,0,0,1) 0%, rgba(0,0,0,0.05) 100%);
               <h3 style="font-family:var(--serif);font-size:.95rem;font-weight:700;color:var(--t0);line-height:1.4">Google's Women Techmakers</h3>
             </div>
           </div>
-          <p style="font-family:var(--sans);font-size:.78rem;color:var(--t2);line-height:1.6;flex:1">Engaging in a global community supporting women in tech through events, learning resources, and networking.</p>
+          <p class="body-txt" style="font-family:var(--sans);font-size:.78rem;color:var(--t2);line-height:1.6;flex:1">Engaging in a global community supporting women in tech through events, learning resources, and networking.</p>
           <div style="display:flex;align-items:center;gap:6px;font-family:var(--sans);font-size:.75rem;color:var(--t3);margin-top:12px;"><span style="color:var(--accent)">→</span>View Profile</div>
         </div>
       </a>
@@ -1377,7 +1388,7 @@ mask-image:linear-gradient(to bottom, rgba(0,0,0,1) 0%, rgba(0,0,0,0.05) 100%);
               <h3 style="font-family:var(--serif);font-size:.95rem;font-weight:700;color:var(--t0);line-height:1.4">NVIDIA Developer Community</h3>
             </div>
           </div>
-          <p style="font-family:var(--sans);font-size:.78rem;color:var(--t2);line-height:1.6;flex:1">Exploring advancements in cloud computing ecosystems and AI hardware infrastructure for accelerated GPU inference.</p>
+          <p class="body-txt" style="font-family:var(--sans);font-size:.78rem;color:var(--t2);line-height:1.6;flex:1">Exploring advancements in cloud computing ecosystems and AI hardware infrastructure for accelerated GPU inference.</p>
           <div style="display:flex;align-items:center;gap:6px;font-family:var(--sans);font-size:.75rem;color:var(--t3);margin-top:12px;"><span style="color:var(--accent)">→</span>View Profile</div>
         </div>
       </a>
@@ -1393,7 +1404,7 @@ mask-image:linear-gradient(to bottom, rgba(0,0,0,1) 0%, rgba(0,0,0,0.05) 100%);
               <h3 style="font-family:var(--serif);font-size:.95rem;font-weight:700;color:var(--t0);line-height:1.4">IEEE Robotics & Automation Society</h3>
             </div>
           </div>
-          <p style="font-family:var(--sans);font-size:.78rem;color:var(--t2);line-height:1.6;flex:1">Participating in the Technical Committee on Machine Learning for Automation, focusing on the intersection of AI, robotics, and intelligent systems.</p>
+          <p class="body-txt" style="font-family:var(--sans);font-size:.78rem;color:var(--t2);line-height:1.6;flex:1">Participating in the Technical Committee on Machine Learning for Automation, focusing on the intersection of AI, robotics, and intelligent systems.</p>
           <div style="display:flex;align-items:center;gap:6px;font-family:var(--sans);font-size:.75rem;color:var(--t3);margin-top:12px;"><span style="color:var(--accent)">→</span>View IEEE Profile</div>
         </div>
       </a>
@@ -1450,7 +1461,7 @@ mask-image:linear-gradient(to bottom, rgba(0,0,0,1) 0%, rgba(0,0,0,0.05) 100%);
         <div style="width:54px;height:54px;border-radius:12px;background:var(--accent-lo);border:1px solid var(--accent-ring);display:flex;align-items:center;justify-content:center">
           <svg xmlns="http://www.w3.org/2000/svg" style="width:24px;height:24px;fill:var(--accent)" viewBox="0 0 24 24"><path d="M13 10h5l-6 6-6-6h5V3h2v7zm-9 9h16v-7h2v8a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1v-8h2v7z"/></svg>
         </div>
-        <p style="font-family:var(--serif);font-size:.8rem;font-weight:300;color:var(--t2);line-height:1.7;text-align:center">Want a detailed breakdown of my academic background, technical skills, and professional experience? View or download my complete resume below.</p>
+        <p class="body-txt" style="font-family:var(--serif);font-size:.8rem;font-weight:300;color:var(--t2);line-height:1.7;text-align:center">Want a detailed breakdown of my academic background, technical skills, and professional experience? View or download my complete resume below.</p>
         <a href="ANUSHKA's Resume.pdf" target="_blank" rel="noopener noreferrer" class="btn-g" style="margin-top:.25rem">
           <svg xmlns="http://www.w3.org/2000/svg" style="width:14px;height:14px;fill:currentColor" viewBox="0 0 24 24"><path d="M13 10h5l-6 6-6-6h5V3h2v7zm-9 9h16v-7h2v8a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1v-8h2v7z"/></svg>
           DOWNLOAD RESUME.PDF
@@ -1471,7 +1482,7 @@ mask-image:linear-gradient(to bottom, rgba(0,0,0,1) 0%, rgba(0,0,0,0.05) 100%);
       <h2 style="font-family:var(--serif);font-size:clamp(1.8rem,5vw,3.2rem);font-weight:900;line-height:1.08;letter-spacing:-.03em;color:var(--t0);margin-bottom:.75rem">
         Initialize<br><em style="font-style:italic;color:var(--accent)">Connection.</em>
       </h2>
-      <p style="font-family:var(--serif);font-size:.82rem;font-weight:300;color:var(--t2);line-height:1.7;max-width:400px;margin:0 auto 2rem">Always open to discussing software engineering opportunities, ML research, and innovative ideas. Let's execute a handshake.</p>
+      <p class="body-txt" style="font-family:var(--serif);font-size:.82rem;font-weight:300;color:var(--t2);line-height:1.7;max-width:400px;margin:0 auto 2rem">Always open to discussing software engineering opportunities, ML research, and innovative ideas. Let's execute a handshake.</p>
 
       <div class="contact-icons">
         <a href="https://github.com/nushsys" target="_blank" rel="noopener noreferrer" class="hero-social-link" aria-label="GitHub">
