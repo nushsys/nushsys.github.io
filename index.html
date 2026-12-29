@@ -273,11 +273,18 @@ cursor:pointer;transition:all .3s;
 
 /* TYPOGRAPHY */
 .eyebrow{
-font-family:var(--mono);font-size:.6rem;font-weight:600;
-letter-spacing:.22em;text-transform:none;color:var(--accent);
-display:flex;align-items:center;gap:8px;margin-bottom:.85rem;
+font-family:var(--mono);font-size:1rem;font-weight:600;
+letter-spacing:.08em;text-transform:none;color:var(--accent);
+display:flex;align-items:center;gap:12px;margin-bottom:1rem;line-height:1.4;
 }
-.eyebrow::before{content:'';width:24px;height:1px;background:var(--accent);display:block}
+.eyebrow-ico{
+width:42px;height:42px;flex-shrink:0;border-radius:13px;
+display:grid;place-items:center;transform:rotate(-4deg);
+border:2px solid #fff;box-shadow:0 3px 10px rgba(74,59,82,.25);
+}
+.eyebrow-ico svg{width:30px;height:30px;stroke:#4a3b52;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+[data-theme="dark"] .eyebrow-ico{border-color:rgba(255,255,255,.75);box-shadow:0 0 14px rgba(255,255,255,.12)}
+@media(min-width:1024px){.eyebrow{font-size:1.15rem}}
 .sec-title{
 font-family:var(--serif);font-size:clamp(1.7rem,3.5vw,2.4rem);
 font-weight:700;line-height:1.15;letter-spacing:-.02em;
@@ -427,6 +434,9 @@ transition:all .35s cubic-bezier(.4,0,.2,1);
 }
 .ach::before{content:'';position:absolute;top:0;left:0;width:2px;height:100%;background:linear-gradient(to bottom,var(--accent),transparent)}
 .ach:hover{border-color:var(--accent-ring);transform:translateY(-3px);box-shadow:0 12px 30px var(--shadow)}
+.mini-ico{width:30px;height:30px;flex-shrink:0;border-radius:10px;display:grid;place-items:center;transform:rotate(-4deg);border:1.500px solid #fff;box-shadow:0 2px 6px rgba(74,59,82,.25)}
+.mini-ico svg{width:23px;height:23px;stroke:#4a3b52;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+[data-theme="dark"] .mini-ico{border-color:rgba(255,255,255,.75)}
 .ach-icon-container { padding:7px;border-radius:8px;background:var(--accent-lo);border:1px solid var(--accent-ring);flex-shrink:0; }
 .ach-icon-container img { filter: var(--icon-filter); }
 
@@ -933,7 +943,7 @@ h3[style*="font-size:.9"],h4[style*="font-size:.9"]{font-size:calc(var(--body-fs
 
 <section id="experience" class="anch section" style="background:var(--bg1)">
   <div class="container">
-    <div class="eyebrow">experience</div>
+    <div class="eyebrow"><span class="eyebrow-ico" style="background:#ffe0b8" aria-hidden="true"><svg viewBox="0 0 32 32"><path fill="none" d="M12 11V8q0-2 2-2h4q2 0 2 2v3"/><rect x="5" y="11" width="22" height="16" rx="4" fill="#f4a261"/><path d="M13 18h.01M19 18h.01" stroke-width="2.4"/><path d="M14.7 19.6q1.3 1.4 2.6 0" fill="none"/><g stroke="none" fill="#ff8fab"><circle cx="11" cy="20" r="1.3"/><circle cx="21" cy="20" r="1.3"/></g></svg></span><span>experience</span></div>
     <h2 class="sec-title">professional <em>journey</em></h2>
     <p class="sec-sub">engineering roles, open-source contributions, and community work</p>
 
@@ -1089,7 +1099,7 @@ h3[style*="font-size:.9"],h4[style*="font-size:.9"]{font-size:calc(var(--body-fs
 <section id="projects" class="anch section" style="background:var(--bg0)">
   <div class="bg-lines"></div>
   <div class="container">
-    <div class="eyebrow">projects</div>
+    <div class="eyebrow"><span class="eyebrow-ico" style="background:#d9ccff" aria-hidden="true"><svg viewBox="0 0 32 32"><path fill="#ffb347" d="M12 23q-1 5 4 7q5-2 4-7z"/><path fill="#ff7aa2" d="M11 16l-5 8 6-1zM21 16l5 8-6-1z"/><path fill="#fff" d="M16 3q7 6 6 14l-2 7h-8l-2-7q-1-8 6-14z"/><circle cx="16" cy="13" r="3" fill="#8ecae6"/></svg></span><span>projects</span></div>
     <h2 class="sec-title">deployed <em>engineering</em> solutions</h2>
     <p class="sec-sub">select a project below to explore the architecture and technologies used.</p>
     
@@ -1181,7 +1191,7 @@ h3[style*="font-size:.9"],h4[style*="font-size:.9"]{font-size:calc(var(--body-fs
 <section id="skills" class="anch section" style="background:var(--bg0)">
   <div class="bg-lines"></div>
   <div class="container">
-    <div class="eyebrow">technical arsenal</div>
+    <div class="eyebrow"><span class="eyebrow-ico" style="background:#c8ecff" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M7 27L19 15" stroke-width="4.500"/><path fill="#ffd54a" d="M21 3l2.300 5.200 5.700.6-4.300 3.800 1.200 5.600-4.900-2.900-4.900 2.900 1.200-5.600-4.300-3.800 5.700-.6z"/><path fill="#ff8fab" d="M8 15C-1 9 4 3 8 8C12 3 17 9 8 15z"/></svg></span><span>technical arsenal</span></div>
     <h2 class="sec-title">core <em>competencies</em></h2>
     <p class="sec-sub">languages, frameworks, and tools across the full stack and ML pipeline</p>
 
@@ -1249,7 +1259,7 @@ h3[style*="font-size:.9"],h4[style*="font-size:.9"]{font-size:calc(var(--body-fs
 
 <section id="research" class="anch section" style="background:var(--bg1)">
   <div class="container">
-    <div class="eyebrow">research & publications</div>
+    <div class="eyebrow"><span class="eyebrow-ico" style="background:#fff0a8" aria-hidden="true"><svg viewBox="0 0 32 32"><path fill="#ffd54a" d="M16 3a9 9 0 0 1 5 16.500V23H11v-3.500A9 9 0 0 1 16 3z"/><rect x="11" y="23" width="10" height="6" rx="2" fill="#b8a1ff"/><path d="M13 11h.01M19 11h.01" stroke-width="2.4"/><path d="M14.7 12.6q1.3 1.4 2.6 0" fill="none"/><g stroke="none" fill="#ff8fab"><circle cx="11" cy="13" r="1.3"/><circle cx="21" cy="13" r="1.3"/></g></svg></span><span>research & publications</span></div>
     <h2 class="sec-title">advancing <em>intelligent</em> systems</h2>
     <p class="sec-sub">peer-reviewed research in ML efficiency, deepfake forensics, and sovereign AI</p>
     <div class="sgrid pg">
@@ -1298,14 +1308,14 @@ h3[style*="font-size:.9"],h4[style*="font-size:.9"]{font-size:calc(var(--body-fs
 
 <section id="achievements" class="anch section" style="background:var(--bg1)">
   <div class="container">
-    <div class="eyebrow">achievements & certifications</div>
+    <div class="eyebrow"><span class="eyebrow-ico" style="background:#ffd1dc" aria-hidden="true"><svg viewBox="0 0 32 32"><path fill="none" d="M9 8H5q0 7 6 8M23 8h4q0 7-6 8"/><path fill="#ffd54a" d="M9 5h14v8a7 7 0 0 1-14 0zM14 20h4l1 5h-6z"/><rect x="9" y="25" width="14" height="4" rx="1.500" fill="#f4a261"/><path d="M13 10h.01M19 10h.01" stroke-width="2.4"/><path d="M14.7 11.6q1.3 1.4 2.6 0" fill="none"/><g stroke="none" fill="#ff8fab"><circle cx="11" cy="12" r="1.3"/><circle cx="21" cy="12" r="1.3"/></g></svg></span><span>achievements & certifications</span></div>
     <h2 class="sec-title">milestones & <em>recognition</em></h2>
     <p class="sec-sub">awards, accomplishments, and continuous professional development</p>
 
     <div class="sgrid ag" style="margin-bottom:1.85rem">
       <div class="ach">
         <div style="display:flex;align-items:center;gap:8px;margin-bottom:.6rem">
-          <div class="ach-icon-container"><img src="https://api.iconify.design/simple-icons/amazon.svg?color=%23FF9900" loading="lazy" style="width:16px;height:16px;display:block" alt="Amazon"></div>
+          <span class="mini-ico" style="background:#ffe0b8" aria-hidden="true"><svg viewBox="0 0 32 32"><path fill="#e9a86b" d="M5 10h22v17H5z"/><path fill="#ffd9a0" d="M5 10l4-5h14l4 5z"/><path fill="#ff7aa2" d="M13.500 10h5v5h-5z"/><path d="M13 19h.01M19 19h.01" stroke-width="2.4"/><path d="M14.7 20.6q1.3 1.4 2.6 0" fill="none"/></svg></span>
           <h4 style="font-family:var(--serif);font-size:.9rem;font-weight:700;color:var(--t0)">amazon ML summer school 2026</h4>
         </div>
         <p class="body-txt" style="font-family:var(--serif);font-size:.78rem;font-weight:300;color:var(--t2);line-height:1.6">selected for the highly competitive amazon machine learning summer school, gaining in-depth exposure to industry-applied ML concepts, deep learning, and scalable AI solutions directly from amazon scientists.</p>
@@ -1313,7 +1323,7 @@ h3[style*="font-size:.9"],h4[style*="font-size:.9"]{font-size:calc(var(--body-fs
 
       <div class="ach">
         <div style="display:flex;align-items:center;gap:8px;margin-bottom:.6rem">
-          <div class="ach-icon-container"><img src="https://api.iconify.design/ri/trophy-fill.svg" loading="lazy" style="width:16px;height:16px;display:block" alt=""></div>
+          <span class="mini-ico" style="background:#cdf2d0" aria-hidden="true"><svg viewBox="0 0 32 32"><path fill="#a8744f" d="M14 24h4v5h-4z"/><path fill="#6fcf7f" d="M16 2l8 9h-4l7 8h-5l6 7H4l6-7H5l7-8H8z"/><path d="M13 17h.01M19 17h.01" stroke-width="2.4"/><path d="M14.7 18.6q1.3 1.4 2.6 0" fill="none"/></svg></span>
           <h4 style="font-family:var(--serif);font-size:.9rem;font-weight:700;color:var(--t0)">stanford's code in place 2026</h4>
         </div>
         <p class="body-txt" style="font-family:var(--serif);font-size:.78rem;font-weight:300;color:var(--t2);line-height:1.6">selected from 66,000+ applicants worldwide for stanford university's code in place. completed a hands-on introduction to computer science and Python programming based on the CS106A curriculum, with coding assignments, problem-solving exercises, and collaborative learning.</p>
@@ -1321,7 +1331,7 @@ h3[style*="font-size:.9"],h4[style*="font-size:.9"]{font-size:calc(var(--body-fs
 
       <div class="ach">
         <div style="display:flex;align-items:center;gap:8px;margin-bottom:.6rem">
-          <div class="ach-icon-container"><img src="https://api.iconify.design/ri/briefcase-4-fill.svg" loading="lazy" style="width:16px;height:16px;display:block" alt=""></div>
+          <span class="mini-ico" style="background:#c8ecff" aria-hidden="true"><svg viewBox="0 0 32 32"><path fill="#6fb7f0" d="M16 3l11 4v8q-1 10-11 14Q6 25 5 15V7z"/><path fill="#ff8fab" d="M16 22C7 16 12 9 16 14C20 9 25 16 16 22z"/></svg></span>
           <h4 style="font-family:var(--serif);font-size:.9rem;font-weight:700;color:var(--t0)">indiafirst life (bank of baroda)</h4>
         </div>
         <p class="body-txt" style="font-family:var(--serif);font-size:.78rem;font-weight:300;color:var(--t2);line-height:1.6">unexpectedly shortlisted via foundit and successfully cleared an interview for a business administration/management role as a 6th-semester undergrad. secured a 2-month training program with a stipend, leading to a full-time offer but respectfully declined to focus on 6th-semester studies.</p>
@@ -1329,7 +1339,7 @@ h3[style*="font-size:.9"],h4[style*="font-size:.9"]{font-size:calc(var(--body-fs
 
       <div class="ach">
         <div style="display:flex;align-items:center;gap:8px;margin-bottom:.6rem">
-          <div class="ach-icon-container"><img src="https://api.iconify.design/ri/award-fill.svg" loading="lazy" style="width:16px;height:16px;display:block" alt=""></div>
+          <span class="mini-ico" style="background:#d9ccff" aria-hidden="true"><svg viewBox="0 0 32 32"><path fill="#ff7aa2" d="M8 3h6l4 11h-6zM24 3h-6l-4 11h6z"/><circle cx="16" cy="20" r="9" fill="#ffd54a"/><path d="M13 19h.01M19 19h.01" stroke-width="2.4"/><path d="M14.7 20.6q1.3 1.4 2.6 0" fill="none"/></svg></span>
           <h4 style="font-family:var(--serif);font-size:.9rem;font-weight:700;color:var(--t0)">sih '25 semi-finalist</h4>
         </div>
         <p class="body-txt" style="font-family:var(--serif);font-size:.78rem;font-weight:300;color:var(--t2);line-height:1.6">'digi-pramaan' - top finalist out of <strong style="color:var(--t1);font-weight:700">250+ teams</strong> in the college internal round of smart india hackathon 2025.</p>
@@ -1337,7 +1347,7 @@ h3[style*="font-size:.9"],h4[style*="font-size:.9"]{font-size:calc(var(--body-fs
 
       <div class="ach">
         <div style="display:flex;align-items:center;gap:8px;margin-bottom:.6rem">
-          <div class="ach-icon-container"><img src="https://api.iconify.design/ri/code-box-fill.svg" loading="lazy" style="width:16px;height:16px;display:block" alt=""></div>
+          <span class="mini-ico" style="background:#fff0a8" aria-hidden="true"><svg viewBox="0 0 32 32"><path fill="#ffc933" d="M16 3l4 8.500 9 1.200-6.500 6.300 1.600 9-8.100-4.400-8.100 4.400 1.600-9L3 12.700l9-1.200z"/><path d="M13 16h.01M19 16h.01" stroke-width="2.4"/><path d="M14.7 17.6q1.3 1.4 2.6 0" fill="none"/></svg></span>
           <h4 style="font-family:var(--serif);font-size:.9rem;font-weight:700;color:var(--t0)">hackerrank</h4>
         </div>
         <p class="body-txt" style="font-family:var(--serif);font-size:.78rem;font-weight:300;color:var(--t2);line-height:1.6">gold level (5 star) in Python, silver level (3 star) in Java.</p>
@@ -1345,7 +1355,7 @@ h3[style*="font-size:.9"],h4[style*="font-size:.9"]{font-size:calc(var(--body-fs
 
       <div class="ach">
         <div style="display:flex;align-items:center;gap:8px;margin-bottom:.6rem">
-          <div class="ach-icon-container"><img src="https://api.iconify.design/ri/team-fill.svg" loading="lazy" style="width:16px;height:16px;display:block" alt=""></div>
+          <span class="mini-ico" style="background:#ffd1dc" aria-hidden="true"><svg viewBox="0 0 32 32"><path fill="#b8a1ff" d="M3 6h18v13H11l-6 5v-5H3z"/><path fill="#fff" d="M13 13h16v11h-2v5l-6-5h-8z"/><path fill="#ff5c8a" d="M21 22C15 18 18 14 21 17C24 14 27 18 21 22z"/></svg></span>
           <h4 style="font-family:var(--serif);font-size:.9rem;font-weight:700;color:var(--t0)">extracurricular leadership</h4>
         </div>
         <p class="body-txt" style="font-family:var(--serif);font-size:.78rem;font-weight:300;color:var(--t2);line-height:1.6">active member of 'samaritans' social club since first year of my undergrad degree - community initiatives, collaborative events and also in debates and quiz competitions.</p>
@@ -1354,7 +1364,7 @@ h3[style*="font-size:.9"],h4[style*="font-size:.9"]{font-size:calc(var(--body-fs
 
     <div class="card up" style="padding:1.8rem">
       <div style="display:flex;align-items:center;gap:8px;margin-bottom:1.1rem;padding-bottom:.85rem;border-bottom:1px solid var(--line)">
-        <div class="ach-icon-container"><img src="https://api.iconify.design/ri/file-paper-2-fill.svg" loading="lazy" style="width:16px;height:16px;display:block" alt=""></div>
+        <span class="mini-ico" style="background:#c5f1e8" aria-hidden="true"><svg viewBox="0 0 32 32"><path fill="#ff7aa2" d="M11 19l-3 11 5-3 3 4 1-11zM21 19l3 11-5-3-3 4-1-11z"/><circle cx="16" cy="13" r="10" fill="#ffd54a"/><path d="M13 12h.01M19 12h.01" stroke-width="2.4"/><path d="M14.7 13.6q1.3 1.4 2.6 0" fill="none"/></svg></span>
         <h4 style="font-family:var(--serif);font-size:1.05rem;font-weight:900;color:var(--t0)">certifications</h4>
       </div>
       <div class="cert-grid">
@@ -1374,7 +1384,7 @@ h3[style*="font-size:.9"],h4[style*="font-size:.9"]{font-size:calc(var(--body-fs
 
 <section id="memberships" class="anch section" style="background:var(--bg1)">
   <div class="container">
-    <div class="eyebrow">memberships & affiliations</div>
+    <div class="eyebrow"><span class="eyebrow-ico" style="background:#cdf2d0" aria-hidden="true"><svg viewBox="0 0 32 32"><circle cx="16" cy="8" r="5.500" fill="#ff9ebb"/><circle cx="24" cy="14" r="5.500" fill="#ff9ebb"/><circle cx="21" cy="23" r="5.500" fill="#ff9ebb"/><circle cx="11" cy="23" r="5.500" fill="#ff9ebb"/><circle cx="8" cy="14" r="5.500" fill="#ff9ebb"/><circle cx="16" cy="16" r="7" fill="#ffe066"/><path d="M13 14.5h.01M19 14.5h.01" stroke-width="2.4"/><path d="M14.7 16.1q1.3 1.4 2.6 0" fill="none"/><g stroke="none" fill="#ff8fab"><circle cx="11" cy="16.5" r="1.3"/><circle cx="21" cy="16.5" r="1.3"/></g></svg></span><span>memberships & affiliations</span></div>
     <h2 class="sec-title">global <em>communities</em></h2>
     <p class="sec-sub">professional organizations driving innovation in AI and technology</p>
     <div class="sgrid pg lft">
@@ -1434,7 +1444,7 @@ h3[style*="font-size:.9"],h4[style*="font-size:.9"]{font-size:calc(var(--body-fs
 <section id="education" class="anch section" style="background:var(--bg0)">
   <div class="bg-lines"></div>
   <div class="container">
-    <div class="eyebrow">education</div>
+    <div class="eyebrow"><span class="eyebrow-ico" style="background:#cfd8ff" aria-hidden="true"><svg viewBox="0 0 32 32"><path fill="#fff" d="M9 15v8q7 6 14 0v-8z"/><path fill="#7b6cf6" d="M2 12l14-7 14 7-14 7z"/><path d="M27 14v8"/><circle cx="27" cy="24" r="2.500" fill="#ffd54a"/></svg></span><span>education</span></div>
     <h2 class="sec-title">academic <em>foundation</em></h2>
     <div class="rgt">
       <div class="card" style="padding:1.8rem;max-width:620px">
@@ -1471,7 +1481,7 @@ h3[style*="font-size:.9"],h4[style*="font-size:.9"]{font-size:calc(var(--body-fs
 <section id="resume" class="anch section" style="background:var(--bg0);text-align:center">
   <div class="bg-lines"></div>
   <div class="container">
-    <div class="eyebrow" style="justify-content:center">resume</div>
+    <div class="eyebrow" style="justify-content:center"><span class="eyebrow-ico" style="background:#c5f1e8" aria-hidden="true"><svg viewBox="0 0 32 32"><rect x="7" y="4" width="18" height="24" rx="3" fill="#fff"/><path d="M11 10h10M11 15h10"/><path fill="#ff7aa2" d="M16 26C7 20 12 14 16 19C20 14 25 20 16 26z"/></svg></span><span>resume</span></div>
     <h2 class="sec-title">complete <em>technical</em> profile</h2>
     <div class="up" style="max-width:480px;margin:2.5rem auto 0">
       <div class="card" style="padding:2.5rem 2rem;display:flex;flex-direction:column;align-items:center;gap:1.2rem">
@@ -1495,7 +1505,7 @@ h3[style*="font-size:.9"],h4[style*="font-size:.9"]{font-size:calc(var(--body-fs
   <div class="orb" style="width:420px;height:420px;top:50%;left:50%;transform:translate(-50%,-50%)"></div>
   <div class="container">
     <div class="up">
-      <div class="eyebrow" style="justify-content:center">contact</div>
+      <div class="eyebrow" style="justify-content:center"><span class="eyebrow-ico" style="background:#ffd0e8" aria-hidden="true"><svg viewBox="0 0 32 32"><rect x="4" y="8" width="24" height="18" rx="3" fill="#fff"/><path fill="none" d="M5 10l11 9 11-9"/><path fill="#ff5c8a" d="M16 24C7 18 12 12 16 17C20 12 25 18 16 24z"/></svg></span><span>contact</span></div>
       <h2 style="font-family:var(--serif);font-size:clamp(1.8rem,5vw,3.2rem);font-weight:900;line-height:1.08;letter-spacing:-.03em;color:var(--t0);margin-bottom:.75rem">
         initialize<br><em style="font-style:italic;color:var(--accent)">connection.</em>
       </h2>
