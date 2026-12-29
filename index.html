@@ -804,12 +804,63 @@ mask-image:linear-gradient(to bottom, rgba(0,0,0,1) 0%, rgba(0,0,0,0.05) 100%);
 h3[style*="font-size:.9"],h4[style*="font-size:.9"]{font-size:calc(var(--body-fs) + .1rem)!important}
 </style>
 <style>
-/* Original picture with no tint; outlined text for readability */
-#mob-menu{background-image:url("./pixel.jpeg")!important;backdrop-filter:none!important;filter:none!important}
-#mob-menu::before,#mob-menu a{font-weight:700!important;opacity:1!important}
-[data-theme="dark"] #mob-menu::before,[data-theme="dark"] #mob-menu a{color:#fff!important;text-shadow:-1px -1px 0 #000,0px -1px 0 #000,1px -1px 0 #000,-1px 0px 0 #000,1px 0px 0 #000,-1px 1px 0 #000,0px 1px 0 #000,1px 1px 0 #000!important}
-[data-theme="light"] #mob-menu::before,[data-theme="light"] #mob-menu a{color:#000!important;text-shadow:-1px -1px 0 #fff,0px -1px 0 #fff,1px -1px 0 #fff,-1px 0px 0 #fff,1px 0px 0 #fff,-1px 1px 0 #fff,0px 1px 0 #fff,1px 1px 0 #fff!important}
-#mob-menu a:hover,#mob-menu a.mob-active{background:transparent!important;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
+/* Theme-specific navigation backgrounds */
+[data-theme="dark"] #mob-menu {
+    background-image: url("./pixel-dark.jpeg") !important;
+    backdrop-filter: none !important;
+    filter: none !important;
+}
+
+[data-theme="light"] #mob-menu {
+    background-image: url("./pixel-light.jpeg") !important;
+    backdrop-filter: none !important;
+    filter: none !important;
+}
+
+/* Navigation text styling */
+#mob-menu::before,
+#mob-menu a {
+    font-weight: 700 !important;
+    opacity: 1 !important;
+}
+
+/* Dark mode text */
+[data-theme="dark"] #mob-menu::before,
+[data-theme="dark"] #mob-menu a {
+    color: #fff !important;
+    text-shadow: -1px -1px 0 #000, 0px -1px 0 #000,
+        1px -1px 0 #000, -1px 0px 0 #000,
+        1px 0px 0 #000, -1px 1px 0 #000,
+        0px 1px 0 #000, 1px 1px 0 #000 !important;
+}
+
+/* Light mode text */
+[data-theme="light"] #mob-menu::before,
+[data-theme="light"] #mob-menu a {
+    color: #000 !important;
+    text-shadow: -1px -1px 0 #fff, 0px -1px 0 #fff,
+        1px -1px 0 #fff, -1px 0px 0 #fff,
+        1px 0px 0 #fff, -1px 1px 0 #fff,
+        0px 1px 0 #fff, 1px 1px 0 #fff !important;
+}
+
+/* Hover and active navigation links */
+#mob-menu a:hover,
+#mob-menu a.mob-active {
+    background: transparent !important;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 6px;
+}
+
+/* Theme-specific hamburger button backgrounds (mobile only) */
+[data-theme="dark"] #hbg {
+    background-image: linear-gradient(180deg, rgba(0,0,0,.42), rgba(0,0,0,.62)), url("./pixel-dark.jpeg") !important;
+}
+
+[data-theme="light"] #hbg {
+    background-image: linear-gradient(180deg, rgba(0,0,0,.42), rgba(0,0,0,.62)), url("./pixel-light.jpeg") !important;
+}
 </style>
 <style>
 /* No glow or shadow on menu text; current section stays underlined */
