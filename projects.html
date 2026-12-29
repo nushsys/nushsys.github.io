@@ -44,8 +44,11 @@ background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='htt
 .container{max-width:1100px;margin:0 auto;position:relative;z-index:2}
 
 /* Header & Typography */
-.eyebrow{font-family:var(--mono);font-size:.6rem;font-weight:600; letter-spacing:.22em;text-transform:none;color:var(--accent); display:flex;align-items:center;gap:8px;margin-bottom:.85rem;}
-.eyebrow::before{content:'';width:24px;height:1px;background:var(--accent);display:block}
+.eyebrow{font-family:var(--mono);font-size:1rem;font-weight:600;letter-spacing:.08em;text-transform:none;color:var(--accent);display:flex;align-items:center;gap:10px;margin-bottom:1rem;line-height:1.4;}
+.eyebrow-ico{width:30px;height:30px;flex-shrink:0;border-radius:10px;display:grid;place-items:center;transform:rotate(-4deg);border:1.5px solid #fff;box-shadow:0 2px 6px rgba(74,59,82,.25);}
+.eyebrow-ico svg{width:23px;height:23px;stroke:#4a3b52;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+[data-theme="dark"] .eyebrow-ico{border-color:rgba(255,255,255,.75);box-shadow:0 0 14px rgba(255,255,255,.12)}
+@media(min-width:1024px){.eyebrow{font-size:1.15rem}}
 .sec-title{font-family:var(--serif);font-size:clamp(1.7rem,3.5vw,2.4rem); font-weight:700;line-height:1.15;letter-spacing:-.02em; color:var(--t0);margin-bottom:.4rem;}
 .sec-title em{font-style:italic;color:var(--accent)}
 .sec-sub{font-family:var(--sans);font-size:.82rem;color:var(--t3);letter-spacing:.02em;margin-bottom:3rem}
@@ -60,7 +63,9 @@ background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='htt
 .tag{display:inline-flex;align-items:center; font-family:var(--mono);font-size:.6rem;font-weight:600;letter-spacing:.07em; padding:3px 7px;border-radius:4px;text-transform:none; background:var(--accent-lo);border:1px solid var(--accent-ring);color:var(--accent); transition:all .25s;}
 .tag:hover{background:var(--accent);color:var(--bg0);box-shadow: 0 0 8px var(--accent-glow);}
 .bul{display:flex;gap:8px;align-items:flex-start;font-size:.78rem;color:var(--t2);line-height:1.6}
-.bul::before{content:'›';color:var(--accent);font-size:.7rem;margin-top:2px;flex-shrink:0;font-weight:700}
+/* star bullet: change --star-size to resize */
+.bul::before{--star-size:1.15em;content:'';width:var(--star-size);height:var(--star-size);font-size:.7rem;flex-shrink:0;margin-top:calc((1.6em - var(--star-size)) / 2);background:url('https://media.tenor.com/uuLJXfnttnoAAAAi/star.gif') center/contain no-repeat}
+[data-theme="light"] .bul::before{filter:drop-shadow(0 0 1px rgba(0,0,0,.45))}
 
 .ib{display:flex;align-items:center;justify-content:center;background:var(--sfc2);border:1px solid var(--line2);border-radius:6px;transition:all .28s cubic-bezier(.4,0,.2,1);flex-shrink:0;}
 .ib:hover{border-color:var(--accent-ring);background:var(--accent-lo);transform:translateY(-2px); box-shadow: 0 4px 8px rgba(0,0,0,0.3);}
@@ -157,7 +162,7 @@ background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='htt
 <section class="section" style="padding-top: 1rem;">
   <div class="container">
     
-    <div class="eyebrow stagger-1">project archive</div>
+    <div class="eyebrow stagger-1"><span class="eyebrow-ico" style="background:#ffd1dc" aria-hidden="true"><svg viewBox="0 0 32 32"><path fill="#f4a261" d="M3 8q0-2 2-2h7l3 4h12q2 0 2 2v4H3z"/><rect x="3" y="12" width="26" height="15" rx="3" fill="#ffd54a"/><path d="M12 18h.01M20 18h.01" stroke-width="2.4"/><path fill="none" d="M14.5 20q1.5 1.6 3 0"/><path fill="#ff7aa2" stroke="none" d="M7.500 21.500h3v1.500h-3zM21.500 21.500h3v1.500h-3z"/></svg></span><span>project archive</span></div>
     <h2 class="sec-title stagger-2">more <em>explorations</em></h2>
     <p class="sec-sub stagger-3" style="max-width: 680px; line-height: 1.7;">
       bridging applied machine learning, decentralized systems, and full-stack engineering. this archive is a living ledger of my technical explorations. from architecting autonomous AI agents and NLP pipelines to building immutable Web3 platforms and coding procedural 3D simulations from scratch, these projects reflect my drive to solve complex problems across the entire modern tech stack.
