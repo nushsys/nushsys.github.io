@@ -2012,6 +2012,17 @@ document.addEventListener('DOMContentLoaded', () => {
       g.gain.value = touch ? 1 : 0.5; /* phone speakers are quieter */
       src.connect(g).connect(ctx.destination);
       src.start();
+      if (touch) { /* adds body: phone speakers barely reproduce a 7 ms tick */
+        const t = ctx.currentTime, o = ctx.createOscillator(), v = ctx.createGain();
+        o.type = 'triangle';
+        o.frequency.setValueAtTime(1800, t);
+        o.frequency.exponentialRampToValueAtTime(1100, t + 0.035);
+        v.gain.setValueAtTime(0.5, t);
+        v.gain.exponentialRampToValueAtTime(0.001, t + 0.045);
+        o.connect(v).connect(ctx.destination);
+        o.start(t);
+        o.stop(t + 0.05);
+      }
     }).catch(() => {});
   }
 
