@@ -143,6 +143,31 @@ background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='htt
   #thm{width:40px;height:40px}
   .ico-sun,.ico-moon{width:19px;height:19px}
 }
+/* APPLE TOGGLE */
+#thm,#thm:hover{position:relative;width:68px;height:34px;padding:0;border:0;border-radius:999px;flex:none;
+  background:#e6ecd6;box-shadow:inset 0 2px 5px rgba(60,70,30,.35),inset 0 -1px 2px #fff;transition:background .6s,box-shadow .6s}
+[data-theme="dark"] #thm{background:#3a2422;box-shadow:inset 0 2px 6px rgba(0,0,0,.75),inset 0 -1px 1px rgba(255,255,255,.18)}
+#thm:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.apple{position:absolute;left:0;top:-5px;width:40px;height:40px;pointer-events:none;filter:drop-shadow(0 4px 3px rgba(0,0,0,.35));transition:transform .75s cubic-bezier(.45,0,.2,1.15)}
+.apple svg{display:block;width:100%;height:100%;overflow:visible}
+[data-theme="dark"] .apple{transform:translateX(28px)}
+.ap-fruit{transform-origin:20px 23px;transition:transform .75s cubic-bezier(.45,0,.2,1.15)}
+.ap-leaf{transform-origin:21px 7px;transition:transform .75s cubic-bezier(.34,2.2,.5,1)}
+[data-theme="dark"] .ap-fruit{transform:rotate(8deg)}
+[data-theme="dark"] .ap-leaf{transform:scaleX(-1) rotate(-8deg)}
+.ap-y{opacity:0;transition:opacity .3s .35s}
+.ap-r{opacity:0;transition:opacity .35s}
+[data-theme="dark"] .ap-y{opacity:1;transition-delay:.1s}
+[data-theme="dark"] .ap-r{opacity:1;transition-delay:.35s}
+@media(prefers-reduced-motion:reduce){#thm,.apple,.apple *{transition:none!important}}
+/* smaller apple toggle on mobile */
+@media(max-width:767px){
+  #thm,#thm:hover{width:50px;height:26px}
+  #thm::before{content:"";position:absolute;inset:-7px 0}
+  .apple{width:30px;height:30px;top:-4px}
+  [data-theme="dark"] .apple{transform:translateX(20px)}
+}
+
 </style>
 </head>
 <body>
@@ -152,10 +177,15 @@ background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='htt
     <svg viewBox="0 0 24 24" style="width: 14px; height: 14px; fill: currentColor;"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg> 
     back to portfolio
   </a>
-  <button id="thm" aria-label="Toggle theme">
-    <svg class="ico-sun" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18a6 6 0 1 1 0-12 6 6 0 0 1 0 12zm0-2a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM11 1h2v3h-2V1zm0 19h2v3h-2v-3zM3.515 4.929l1.414-1.414L7.05 5.636 5.636 7.05 3.515 4.93zM16.95 18.364l1.414-1.414 2.121 2.121-1.414 1.414-2.121-2.121zm2.121-14.85l1.414 1.415-2.121 2.121-1.414-1.414 2.121-2.121zM5.636 16.95l1.414 1.414-2.121 2.121-1.414-1.414 2.121-2.121zM23 11v2h-3v-2h3zM4 11v2H1v-2h3z"/></svg>
-    <svg class="ico-moon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 7a7 7 0 0 0 12 4.9v.1c0 5.523-4.477 10-10 10S2 17.523 2 12 6.477 2 12 2h.1A6.979 6.979 0 0 0 10 7zm-6 5a8 8 0 0 0 15.062 3.762A9 9 0 0 1 8.238 4.938 7.999 7.999 0 0 0 4 12z"/></svg>
-  </button>
+  <button id="thm" type="button" aria-label="Dark mode" aria-pressed="false">
+        <span class="apple" aria-hidden="true"><svg viewBox="0 0 40 40">
+          <defs><radialGradient id="apG" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#d8f56a"/><stop offset=".55" stop-color="#78b820"/><stop offset="1" stop-color="#3f7410"/></radialGradient><radialGradient id="apY" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff3a0"/><stop offset=".55" stop-color="#e9bd2c"/><stop offset="1" stop-color="#a87412"/></radialGradient><radialGradient id="apR" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#ff7a6b"/><stop offset=".55" stop-color="#d3141c"/><stop offset="1" stop-color="#7c060d"/></radialGradient></defs>
+          <g class="ap-fruit"><path d="M20 11C24 7 35 8 35 19C35 29 28 38 23 36Q20 34.5 17 36C12 38 5 29 5 19C5 8 16 7 20 11Z" fill="url(#apG)"/><path class="ap-y" d="M20 11C24 7 35 8 35 19C35 29 28 38 23 36Q20 34.5 17 36C12 38 5 29 5 19C5 8 16 7 20 11Z" fill="url(#apY)"/><path class="ap-r" d="M20 11C24 7 35 8 35 19C35 29 28 38 23 36Q20 34.5 17 36C12 38 5 29 5 19C5 8 16 7 20 11Z" fill="url(#apR)"/>
+          <ellipse cx="12.5" cy="17" rx="2.5" ry="4.5" transform="rotate(30 12.5 17)" fill="#fff" opacity=".45"/></g>
+          <path d="M20 12Q19 6 22 3" fill="none" stroke="#5a3a18" stroke-width="2" stroke-linecap="round"/>
+          <g class="ap-leaf"><path d="M21 7C24 1 31 1 35 4C31 10 25 10 21 7Z" fill="#3f8a1e"/><path d="M21 7Q27 5 33 4.500" fill="none" stroke="#a6d66a" stroke-width=".7"/></g>
+        </svg></span>
+      </button>
 </div>
 
 <main>
@@ -281,6 +311,12 @@ const io = new IntersectionObserver(entries => {
   entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('on'); });
 }, {threshold: 0.07});
 document.querySelectorAll('.up,.lft,.rgt,.sgrid,.sfade').forEach(el => io.observe(el));
+</script>
+<script>
+/* keep the toggle's pressed state in sync with the theme */
+(()=>{const b=document.getElementById('thm'),h=document.documentElement;
+const f=()=>b.setAttribute('aria-pressed',h.getAttribute('data-theme')==='dark');
+new MutationObserver(f).observe(h,{attributes:true,attributeFilter:['data-theme']});f();})();
 </script>
 </body>
 </html>
