@@ -265,6 +265,29 @@ cursor:pointer;transition:all .3s;
   .ico-sun,.ico-moon{width:19px;height:19px}
 }
 
+/* APPLE TOGGLE */
+#thm,#thm:hover{position:relative;width:68px;height:34px;padding:0;border:0;border-radius:999px;flex:none;
+  background:#e6ecd6;box-shadow:inset 0 2px 5px rgba(60,70,30,.35),inset 0 -1px 2px #fff;transition:background .6s,box-shadow .6s}
+[data-theme="dark"] #thm{background:#3a2422;box-shadow:inset 0 2px 6px rgba(0,0,0,.75),inset 0 -1px 1px rgba(255,255,255,.18)}
+#thm:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.apple{position:absolute;left:0;top:-5px;width:40px;height:40px;pointer-events:none;filter:drop-shadow(0 4px 3px rgba(0,0,0,.35));transition:transform .75s cubic-bezier(.45,0,.2,1.15)}
+.apple svg{display:block;width:100%;height:100%;overflow:visible}
+[data-mode="yellow"] #thm{background:#efe3c6;box-shadow:inset 0 2px 5px rgba(100,75,20,.35),inset 0 -1px 2px #fff}
+[data-mode="yellow"] .apple{transform:translateX(14px)}
+[data-mode="red"] .apple{transform:translateX(28px)}
+.ap-fruit{transform-origin:20px 23px;transition:transform .75s cubic-bezier(.45,0,.2,1.15)}
+.ap-leaf{transform-origin:21px 7px;transition:transform .75s cubic-bezier(.34,2.2,.5,1)}
+[data-mode="yellow"] .ap-fruit{transform:rotate(4deg)}
+[data-mode="yellow"] .ap-leaf{transform:rotate(-50deg)}
+[data-mode="red"] .ap-fruit{transform:rotate(8deg)}
+[data-mode="red"] .ap-leaf{transform:scaleX(-1) rotate(-8deg)}
+.ap-y,.ap-r{opacity:0;transition:opacity .5s .15s}
+[data-mode="yellow"] .ap-y,[data-mode="red"] .ap-y,[data-mode="red"] .ap-r{opacity:1}
+/* warm tint for the middle mode */
+html::after{content:"";position:fixed;inset:0;z-index:2147483647;pointer-events:none;background:#ffe6b0;mix-blend-mode:multiply;opacity:0;transition:opacity .6s}
+html[data-mode="yellow"]::after{opacity:.75}
+@media(prefers-reduced-motion:reduce){#thm,.apple,.apple *{transition:none!important}}
+
 /* LAYOUT */
 .section{position:relative;padding:6rem 2rem;overflow:hidden}
 .container{max-width:1100px;margin:0 auto;position:relative;z-index:2}
@@ -888,9 +911,14 @@ h3[style*="font-size:.9"],h4[style*="font-size:.9"]{font-size:calc(var(--body-fs
   <div class="nav-inner">
     <a href="#about" class="nav-logo">nush.sys ｡𖦹°‧</a>
     <div class="nav-controls">
-      <button id="thm" aria-label="Toggle theme">
-        <svg class="ico-sun" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18a6 6 0 1 1 0-12 6 6 0 0 1 0 12zm0-2a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM11 1h2v3h-2V1zm0 19h2v3h-2v-3zM3.515 4.929l1.414-1.414L7.05 5.636 5.636 7.05 3.515 4.93zM16.95 18.364l1.414-1.414 2.121 2.121-1.414 1.414-2.121-2.121zm2.121-14.85l1.414 1.415-2.121 2.121-1.414-1.414 2.121-2.121zM5.636 16.95l1.414 1.414-2.121 2.121-1.414-1.414 2.121-2.121zM23 11v2h-3v-2h3zM4 11v2H1v-2h3z"/></svg>
-        <svg class="ico-moon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 7a7 7 0 0 0 12 4.9v.1c0 5.523-4.477 10-10 10S2 17.523 2 12 6.477 2 12 2h.1A6.979 6.979 0 0 0 10 7zm-6 5a8 8 0 0 0 15.062 3.762A9 9 0 0 1 8.238 4.938 7.999 7.999 0 0 0 4 12z"/></svg>
+      <button id="thm" type="button" aria-label="Dark mode">
+        <span class="apple" aria-hidden="true"><svg viewBox="0 0 40 40">
+          <defs><radialGradient id="apG" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#d8f56a"/><stop offset=".55" stop-color="#78b820"/><stop offset="1" stop-color="#3f7410"/></radialGradient><radialGradient id="apY" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff3a0"/><stop offset=".55" stop-color="#e9bd2c"/><stop offset="1" stop-color="#a87412"/></radialGradient><radialGradient id="apR" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#ff7a6b"/><stop offset=".55" stop-color="#d3141c"/><stop offset="1" stop-color="#7c060d"/></radialGradient></defs>
+          <g class="ap-fruit"><path d="M20 11C24 7 35 8 35 19C35 29 28 38 23 36Q20 34.5 17 36C12 38 5 29 5 19C5 8 16 7 20 11Z" fill="url(#apG)"/><path class="ap-y" d="M20 11C24 7 35 8 35 19C35 29 28 38 23 36Q20 34.5 17 36C12 38 5 29 5 19C5 8 16 7 20 11Z" fill="url(#apY)"/><path class="ap-r" d="M20 11C24 7 35 8 35 19C35 29 28 38 23 36Q20 34.5 17 36C12 38 5 29 5 19C5 8 16 7 20 11Z" fill="url(#apR)"/>
+          <ellipse cx="12.5" cy="17" rx="2.5" ry="4.5" transform="rotate(30 12.5 17)" fill="#fff" opacity=".45"/></g>
+          <path d="M20 12Q19 6 22 3" fill="none" stroke="#5a3a18" stroke-width="2" stroke-linecap="round"/>
+          <g class="ap-leaf"><path d="M21 7C24 1 31 1 35 4C31 10 25 10 21 7Z" fill="#3f8a1e"/><path d="M21 7Q27 5 33 4.500" fill="none" stroke="#a6d66a" stroke-width=".7"/></g>
+        </svg></span>
       </button>
       <button id="hbg" aria-label="Toggle navigation menu" aria-expanded="false">
         <span class="hbar" style="width:20px"></span>
@@ -1615,23 +1643,38 @@ h3[style*="font-size:.9"],h4[style*="font-size:.9"]{font-size:calc(var(--body-fs
 </main>
 
 <script>
+/* three modes: green (light), yellow (warm), red (dark) */
 (function(){
-  const saved = localStorage.getItem('theme') || 'light';
-  document.documentElement.setAttribute('data-theme', saved);
-  document.body.setAttribute('data-theme', saved);
-  const metaTheme = document.getElementById('theme-color-meta');
-  if(metaTheme) metaTheme.setAttribute('content', saved === 'dark' ? '#000000' : '#FFFFFF');
-})();
+  const btn = document.getElementById('thm');
+  const modes = ['green','yellow','red'];
+  const names = {green:'light', yellow:'warm', red:'dark'};
+  let i = 0, dir = 1;
+  try {
+    const m = localStorage.getItem('mode') || (localStorage.getItem('theme') === 'dark' ? 'red' : 'green');
+    i = Math.max(0, modes.indexOf(m));
+  } catch(e) {}
+  if (i === 2) dir = -1;
 
-document.getElementById('thm').addEventListener('click', () => {
-  const curr = document.body.getAttribute('data-theme');
-  const next = curr === 'dark' ? 'light' : 'dark';
-  document.body.setAttribute('data-theme', next);
-  document.documentElement.setAttribute('data-theme', next);
-  localStorage.setItem('theme', next);
-  const metaTheme = document.getElementById('theme-color-meta');
-  if(metaTheme) metaTheme.setAttribute('content', next === 'dark' ? '#000000' : '#FFFFFF');
-});
+  function apply(){
+    const mode = modes[i], theme = mode === 'red' ? 'dark' : 'light';
+    [document.documentElement, document.body].forEach(el => {
+      el.setAttribute('data-theme', theme);
+      el.setAttribute('data-mode', mode);
+    });
+    const meta = document.getElementById('theme-color-meta');
+    if (meta) meta.setAttribute('content', {green:'#FFFFFF', yellow:'#FFEDC4', red:'#000000'}[mode]);
+    btn.setAttribute('aria-label', 'Theme: ' + names[mode] + '. Tap to change');
+    try { localStorage.setItem('mode', mode); localStorage.setItem('theme', theme); } catch(e) {}
+  }
+
+  btn.addEventListener('click', () => {
+    if (i === 2) dir = -1;
+    if (i === 0) dir = 1;
+    i += dir;
+    apply();
+  });
+  apply();
+})();
 
 /* Scroll Progress */
 window.addEventListener('scroll', () => {
