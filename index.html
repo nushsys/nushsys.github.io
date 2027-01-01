@@ -904,6 +904,20 @@ h3[style*="font-size:.9"],h4[style*="font-size:.9"]{font-size:calc(var(--body-fs
 #skills .pill img{width:1em;height:1em}
 }
 </style>
+<style>
+/* Tech stack: logo only, name in a tooltip on hover, focus or tap */
+#skills .pill.logo{position:relative;width:44px;height:44px;padding:0;justify-content:center;align-items:center;display:inline-flex;background:none;border:0;box-shadow:none;cursor:pointer}
+#skills .pill.logo img{width:32px;height:32px;object-fit:contain;transition:transform .15s}
+#skills .pill.logo:hover,#skills .pill.logo.show{transform:none;background:none;box-shadow:none;z-index:20}
+#skills .pill.logo:hover img,#skills .pill.logo.show img{transform:scale(1.12);opacity:1!important}
+#skills .pill.logo::after{content:attr(data-name);position:absolute;bottom:calc(100% + 8px);left:50%;transform:translateX(-50%);padding:7px 12px;border-radius:8px;background:var(--t0);color:var(--bg0);font-size:.8rem;white-space:nowrap;pointer-events:none;opacity:0;visibility:hidden}
+#skills .pill.logo::before{content:'';position:absolute;bottom:calc(100% + 2px);left:50%;transform:translateX(-50%);border:6px solid transparent;border-bottom:0;border-top-color:var(--t0);opacity:0;visibility:hidden}
+#skills .pill.logo.show::after,#skills .pill.logo.show::before,#skills .pill.logo:focus-visible::after,#skills .pill.logo:focus-visible::before{opacity:1;visibility:visible}
+@media(hover:hover){#skills .pill.logo:hover::after,#skills .pill.logo:hover::before{opacity:1;visibility:visible}}
+/* Keep dark logos visible in dark mode */
+[data-theme="dark"] #skills .pill img:is([src*="flask"],[src*="openai"],[src*="cursor"]){filter:invert(1)}
+[data-theme="dark"] #skills .pill img:is([src*="pandas"],[src*="aws"]){filter:invert(1) hue-rotate(180deg)}
+</style>
 </head>
 <body>
 
@@ -936,7 +950,7 @@ h3[style*="font-size:.9"],h4[style*="font-size:.9"]{font-size:calc(var(--body-fs
   <a href="#about"        onclick="closeMob()">about</a>
   <a href="#experience"   onclick="closeMob()">experience</a>
   <a href="#projects"     onclick="closeMob()">projects</a>
-  <a href="#skills"       onclick="closeMob()">skills</a>
+  <a href="#skills"       onclick="closeMob()">tech stack</a>
   <a href="#research"     onclick="closeMob()">research</a>
   <a href="#achievements" onclick="closeMob()">achievements</a>
   <a href="#memberships"  onclick="closeMob()">memberships</a>
@@ -1314,6 +1328,7 @@ h3[style*="font-size:.9"],h4[style*="font-size:.9"]{font-size:calc(var(--body-fs
             <span class="pill"><img src="https://api.iconify.design/logos/c-plusplus.svg" loading="lazy" alt="">C++</span>
             <span class="pill"><img src="https://api.iconify.design/vscode-icons/file-type-sql.svg" loading="lazy" alt="">SQL</span>
             <span class="pill"><img src="https://api.iconify.design/logos/javascript.svg" loading="lazy" alt="">JavaScript</span>
+            <span class="pill"><img src="https://api.iconify.design/logos/typescript-icon.svg" loading="lazy" alt="">TypeScript</span>
             <span class="pill"><img src="https://api.iconify.design/logos/html-5.svg" loading="lazy" alt="">HTML5</span>
             <span class="pill"><img src="https://api.iconify.design/logos/css-3.svg" loading="lazy" alt="">CSS3</span>
           </div>
@@ -1329,6 +1344,9 @@ h3[style*="font-size:.9"],h4[style*="font-size:.9"]{font-size:calc(var(--body-fs
             <span class="pill"><img src="https://api.iconify.design/simple-icons/flask.svg?color=var(--t0)" loading="lazy" alt="">Flask</span>
             <span class="pill"><img src="https://api.iconify.design/devicon/fastapi.svg" loading="lazy" alt="">FastAPI</span>
             <span class="pill"><img src="https://api.iconify.design/logos/react.svg" loading="lazy" alt="">React</span>
+            <span class="pill"><img src="https://api.iconify.design/logos/nextjs-icon.svg" loading="lazy" alt="">Next.js</span>
+            <span class="pill"><img src="https://api.iconify.design/logos/nodejs-icon.svg" loading="lazy" alt="">Node.js</span>
+            <span class="pill"><img src="https://api.iconify.design/logos/tailwindcss-icon.svg" loading="lazy" alt="">Tailwind CSS</span>
             <span class="pill"><img src="https://api.iconify.design/simple-icons/openai.svg?color=var(--t0)" loading="lazy" alt="">OpenAI</span>
           </div>
         </div>
@@ -1338,6 +1356,8 @@ h3[style*="font-size:.9"],h4[style*="font-size:.9"]{font-size:calc(var(--body-fs
             <span class="pill"><img src="https://api.iconify.design/logos/aws.svg" loading="lazy" alt="">amazon AWS</span>
             <span class="pill"><img src="https://api.iconify.design/devicon/streamlit.svg" loading="lazy" alt="">Streamlit</span>
             <span class="pill"><img src="https://api.iconify.design/logos/git-icon.svg" loading="lazy" alt="">Git</span>
+            <span class="pill"><img src="https://api.iconify.design/logos/figma.svg" loading="lazy" alt="">Figma</span>
+            <span class="pill"><img src="https://api.iconify.design/simple-icons/cursor.svg" loading="lazy" alt="">Cursor AI</span>
             <span class="pill"><img src="https://api.iconify.design/logos/jupyter.svg" loading="lazy" alt="">Jupyter</span>
             <span class="pill"><img src="https://api.iconify.design/logos/microsoft-power-bi.svg" loading="lazy" alt="">Power BI</span>
             <span class="pill"><img src="https://api.iconify.design/logos/docker-icon.svg" loading="lazy" alt="">Docker</span>
@@ -2000,6 +2020,24 @@ document.addEventListener('DOMContentLoaded', () => {
     renderFan();
     window.addEventListener('resize', renderFan);
 });
+</script>
+<script>
+(function(){
+  const logos=document.querySelectorAll('#skills .pill');
+  logos.forEach(p=>{
+    const name=p.textContent.trim();
+    [...p.childNodes].forEach(n=>{if(n.nodeType===3)n.remove();});
+    p.dataset.name=name;
+    p.classList.add('logo');
+    p.tabIndex=0;
+    p.setAttribute('role','img');
+    p.setAttribute('aria-label',name);
+  });
+  document.addEventListener('click',e=>{
+    const hit=e.target.closest('#skills .pill');
+    logos.forEach(p=>p.classList.toggle('show',p===hit&&!p.classList.contains('show')));
+  });
+})();
 </script>
 </body>
 </html>
