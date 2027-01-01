@@ -1029,6 +1029,39 @@ h3[style*="font-size:.9"],h4[style*="font-size:.9"]{font-size:calc(var(--body-fs
           <span style="display:block; margin-top:.5rem;">for more details about my experience, check out my <a href="ANUSHKA's Resume.pdf" target="_blank" rel="noopener noreferrer" style="color:var(--t0); text-decoration:underline; text-underline-offset:4px; font-weight:500; transition:color 0.2s;"><svg viewBox="0 0 32 32" aria-hidden="true" style="display:inline-block;width:1.3em;height:1.3em;vertical-align:-0.25em;margin-right:.2em;stroke:#4a3b52;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round"><path fill="#fff" d="M7 3h13l6 6v18q0 2-2 2H7q-2 0-2-2V5q0-2 2-2z"/><path fill="#d9ccff" d="M20 3v6h6z"/><path fill="none" d="M10 10h6"/><path d="M11.5 18h.01M19.5 18h.01" stroke-width="2.8"/><path fill="none" d="M14 20.5q1.5 1.6 3 0"/><path fill="#ff8fab" stroke="none" d="M8 21h2.500v2H8zM21 21h2.500v2H21z"/></svg>resume</a>.</span>
           <span style="display:block; margin-top:.5rem;">when i'm not coding, you'll probably find me drawing, winning debates, reading manga, or solving puzzles. i'm living proof that a human can function with black coffee as their primary blood type. i'm drawn to mathematics, open-source, and pretty much anything that expands human knowledge.</span>
         </p>
+        <div id="gh-graph" class="hero-a d5">
+          <a href="https://github.com/nushsys" target="_blank" rel="noopener noreferrer" aria-label="nushsys on GitHub"><div id="gh-cells" aria-hidden="true"></div></a>
+          <div id="gh-note">loading GitHub contributions…</div>
+        </div>
+        <style>
+          #gh-graph{max-width:540px;margin-top:1rem}
+          #gh-graph a{display:block}
+          #gh-cells{display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,auto);grid-auto-columns:minmax(0,1fr);gap:2px}
+          #gh-cells i{aspect-ratio:1;border-radius:2px;background:#ebedf0}
+          #gh-cells i[data-l="1"]{background:#9be9a8}#gh-cells i[data-l="2"]{background:#40c463}
+          #gh-cells i[data-l="3"]{background:#30a14e}#gh-cells i[data-l="4"]{background:#216e39}
+          [data-theme="dark"] #gh-cells i{background:#21262d}
+          [data-theme="dark"] #gh-cells i[data-l="1"]{background:#0e4429}[data-theme="dark"] #gh-cells i[data-l="2"]{background:#006d32}
+          [data-theme="dark"] #gh-cells i[data-l="3"]{background:#26a641}[data-theme="dark"] #gh-cells i[data-l="4"]{background:#39d353}
+          #gh-note{font-family:var(--mono);font-size:.7rem;color:var(--t3);margin-top:.4rem}
+        </style>
+        <script>
+          fetch('https://github-contributions-api.jogruber.de/v4/nushsys?y=last')
+            .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+            .then(d => {
+              const box = document.getElementById('gh-cells');
+              d.contributions.forEach((c, n) => {
+                const cell = document.createElement('i');
+                cell.dataset.l = c.level;
+                cell.title = c.count + ' on ' + c.date;
+                if (n === 0) cell.style.gridRowStart = new Date(c.date + 'T00:00:00Z').getUTCDay() + 1;
+                box.appendChild(cell);
+              });
+              document.getElementById('gh-note').textContent = d.total.lastYear + ' contributions in the last year';
+            })
+            .catch(() => { document.getElementById('gh-note').textContent = 'see my contributions at github.com/nushsys'; 
+              document.querySelector('#gh-graph a').textContent = 'github.com/nushsys'; });
+        </script>
       </div>
 
       <div class="hero-canvas">
@@ -1302,23 +1335,7 @@ h3[style*="font-size:.9"],h4[style*="font-size:.9"]{font-size:calc(var(--body-fs
     <h2 class="sec-title">core <em>competencies</em></h2>
     <p class="sec-sub">languages, frameworks, and tools across the full stack and ML pipeline</p>
 
-    <div class="skills-grid">
-      <div class="term lft">
-        <div class="term-bar">
-          <span class="td td-r"></span><span class="td td-y"></span><span class="td td-g"></span>
-          <span class="term-fname">anushka@dev ~ stack.json</span>
-        </div>
-        <div class="term-body">
-          <div style="white-space:nowrap"><span class="tc">// technical stack — anushka</span></div>
-          <div style="white-space:nowrap"><span class="tk">"role"</span>: <span class="ts">"ML engineer / full-stack"</span>,</div>
-          <div style="white-space:nowrap"><span class="tk">"languages"</span>: [ <span class="ts">"Python"</span>, <span class="ts">"Java"</span>, <span class="ts">"C++"</span>, <span class="ts">"SQL"</span>, <span class="ts">"JS"</span>, <span class="ts">"HTML"</span>, <span class="ts">"CSS"</span> ],</div>
-          <div style="white-space:nowrap"><span class="tk">"ML_frameworks"</span>: [ <span class="ts">"PyTorch"</span>, <span class="ts">"Scikit-learn"</span>, <span class="ts">"XGBoost"</span>, <span class="ts">"LightGBM"</span>, <span class="ts">"OpenAI"</span> ],</div>
-          <div style="white-space:nowrap"><span class="tk">"web"</span>: [ <span class="ts">"React"</span>, <span class="ts">"FastAPI"</span>, <span class="ts">"Flask"</span> ],</div>
-          <div style="white-space:nowrap"><span class="tk">"cloud_devops"</span>: [ <span class="ts">"AWS"</span>, <span class="ts">"Docker"</span>, <span class="ts">"Git"</span> ],</div>
-          <div style="white-space:nowrap"><span class="tk">"actively_shipping"</span>: <span class="tb">true</span><span class="cur"></span></div>
-        </div>
-      </div>
-
+    <div class="skills-grid" style="grid-template-columns:minmax(0,1fr)">
       <div class="rgt" style="display:flex;flex-direction:column;gap:1.85rem">
         <div>
           <div class="scat">languages</div>
