@@ -272,22 +272,29 @@ cursor:pointer;transition:all .3s;
 #thm:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .apple{position:absolute;left:0;top:-5px;width:40px;height:40px;pointer-events:none;filter:drop-shadow(0 4px 3px rgba(0,0,0,.35));transition:transform .75s cubic-bezier(.45,0,.2,1.15)}
 .apple svg{display:block;width:100%;height:100%;overflow:visible}
-[data-theme="dark"] .apple{transform:translateX(28px)}
+[data-mode="yellow"] #thm{background:#efe3c6;box-shadow:inset 0 2px 5px rgba(100,75,20,.35),inset 0 -1px 2px #fff}
+[data-mode="yellow"] .apple{transform:translateX(14px)}
+[data-mode="red"] .apple{transform:translateX(28px)}
 .ap-fruit{transform-origin:20px 23px;transition:transform .75s cubic-bezier(.45,0,.2,1.15)}
 .ap-leaf{transform-origin:21px 7px;transition:transform .75s cubic-bezier(.34,2.2,.5,1)}
-[data-theme="dark"] .ap-fruit{transform:rotate(8deg)}
-[data-theme="dark"] .ap-leaf{transform:scaleX(-1) rotate(-8deg)}
-.ap-y{opacity:0;transition:opacity .3s .35s}
-.ap-r{opacity:0;transition:opacity .35s}
-[data-theme="dark"] .ap-y{opacity:1;transition-delay:.1s}
-[data-theme="dark"] .ap-r{opacity:1;transition-delay:.35s}
+[data-mode="yellow"] .ap-fruit{transform:rotate(4deg)}
+[data-mode="yellow"] .ap-leaf{transform:rotate(-50deg)}
+[data-mode="red"] .ap-fruit{transform:rotate(8deg)}
+[data-mode="red"] .ap-leaf{transform:scaleX(-1) rotate(-8deg)}
+.ap-y,.ap-r{opacity:0;transition:opacity .5s .15s}
+[data-mode="yellow"] .ap-y,[data-mode="red"] .ap-y,[data-mode="red"] .ap-r{opacity:1}
+/* warm tint for the middle mode */
+html::after{content:"";position:fixed;inset:0;z-index:2147483647;pointer-events:none;background:#ffe6b0;mix-blend-mode:multiply;opacity:0;transition:opacity .6s}
+html[data-mode="yellow"]::after{opacity:.75}
 @media(prefers-reduced-motion:reduce){#thm,.apple,.apple *{transition:none!important}}
-/* smaller apple toggle on mobile */
+
+/* smaller apple toggle on phones */
 @media(max-width:767px){
-  #thm,#thm:hover{width:50px;height:26px}
-  #thm::before{content:"";position:absolute;inset:-7px 0}
-  .apple{width:30px;height:30px;top:-4px}
-  [data-theme="dark"] .apple{transform:translateX(20px)}
+  #thm,#thm:hover{width:48px;height:24px}
+  #thm::after{content:"";position:absolute;inset:-10px -2px}
+  .apple{width:28px;height:28px;top:-4px}
+  [data-mode="yellow"] .apple{transform:translateX(10px)}
+  [data-mode="red"] .apple{transform:translateX(20px)}
 }
 
 /* LAYOUT */
@@ -913,7 +920,7 @@ h3[style*="font-size:.9"],h4[style*="font-size:.9"]{font-size:calc(var(--body-fs
   <div class="nav-inner">
     <a href="#about" class="nav-logo">nush.sys ｡𖦹°‧</a>
     <div class="nav-controls">
-      <button id="thm" type="button" aria-label="Dark mode" aria-pressed="false">
+      <button id="thm" type="button" aria-label="Dark mode">
         <span class="apple" aria-hidden="true"><svg viewBox="0 0 40 40">
           <defs><radialGradient id="apG" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#d8f56a"/><stop offset=".55" stop-color="#78b820"/><stop offset="1" stop-color="#3f7410"/></radialGradient><radialGradient id="apY" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff3a0"/><stop offset=".55" stop-color="#e9bd2c"/><stop offset="1" stop-color="#a87412"/></radialGradient><radialGradient id="apR" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#ff7a6b"/><stop offset=".55" stop-color="#d3141c"/><stop offset="1" stop-color="#7c060d"/></radialGradient></defs>
           <g class="ap-fruit"><path d="M20 11C24 7 35 8 35 19C35 29 28 38 23 36Q20 34.5 17 36C12 38 5 29 5 19C5 8 16 7 20 11Z" fill="url(#apG)"/><path class="ap-y" d="M20 11C24 7 35 8 35 19C35 29 28 38 23 36Q20 34.5 17 36C12 38 5 29 5 19C5 8 16 7 20 11Z" fill="url(#apY)"/><path class="ap-r" d="M20 11C24 7 35 8 35 19C35 29 28 38 23 36Q20 34.5 17 36C12 38 5 29 5 19C5 8 16 7 20 11Z" fill="url(#apR)"/>
@@ -1645,30 +1652,37 @@ h3[style*="font-size:.9"],h4[style*="font-size:.9"]{font-size:calc(var(--body-fs
 </main>
 
 <script>
+/* three modes: green (light), yellow (warm), red (dark) */
 (function(){
-  const saved = localStorage.getItem('theme') || 'light';
-  document.documentElement.setAttribute('data-theme', saved);
-  document.body.setAttribute('data-theme', saved);
-  const metaTheme = document.getElementById('theme-color-meta');
-  if(metaTheme) metaTheme.setAttribute('content', saved === 'dark' ? '#000000' : '#FFFFFF');
-})();
+  const btn = document.getElementById('thm');
+  const modes = ['green','yellow','red'];
+  const names = {green:'light', yellow:'warm', red:'dark'};
+  let i = 0, dir = 1;
+  try {
+    const m = localStorage.getItem('mode') || (localStorage.getItem('theme') === 'dark' ? 'red' : 'green');
+    i = Math.max(0, modes.indexOf(m));
+  } catch(e) {}
+  if (i === 2) dir = -1;
 
-document.getElementById('thm').addEventListener('click', () => {
-  const curr = document.body.getAttribute('data-theme');
-  const next = curr === 'dark' ? 'light' : 'dark';
-  document.body.setAttribute('data-theme', next);
-  document.documentElement.setAttribute('data-theme', next);
-  localStorage.setItem('theme', next);
-  const metaTheme = document.getElementById('theme-color-meta');
-  if(metaTheme) metaTheme.setAttribute('content', next === 'dark' ? '#000000' : '#FFFFFF');
-});
+  function apply(){
+    const mode = modes[i], theme = mode === 'red' ? 'dark' : 'light';
+    [document.documentElement, document.body].forEach(el => {
+      el.setAttribute('data-theme', theme);
+      el.setAttribute('data-mode', mode);
+    });
+    const meta = document.getElementById('theme-color-meta');
+    if (meta) meta.setAttribute('content', {green:'#FFFFFF', yellow:'#FFEDC4', red:'#000000'}[mode]);
+    btn.setAttribute('aria-label', 'Theme: ' + names[mode] + '. Tap to change');
+    try { localStorage.setItem('mode', mode); localStorage.setItem('theme', theme); } catch(e) {}
+  }
 
-/* keep the toggle's pressed state in sync with the theme */
-(function(){
-  const b = document.getElementById('thm');
-  const sync = () => b.setAttribute('aria-pressed', document.body.getAttribute('data-theme') === 'dark');
-  new MutationObserver(sync).observe(document.body, {attributes:true, attributeFilter:['data-theme']});
-  sync();
+  btn.addEventListener('click', () => {
+    if (i === 2) dir = -1;
+    if (i === 0) dir = 1;
+    i += dir;
+    apply();
+  });
+  apply();
 })();
 
 /* Scroll Progress */
